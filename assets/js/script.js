@@ -141,8 +141,6 @@ const applyTheme = (theme) => {
   if (themeToggle) {
     themeToggle.setAttribute('aria-label', theme === 'night' ? 'Passer en mode jour' : 'Passer en mode nuit');
   }
-  // prévient le fond étoilé (assets/js/background.js) pour qu'il change de couleur
-  document.dispatchEvent(new CustomEvent('themechange'));
 };
 
 if (themeToggle) {

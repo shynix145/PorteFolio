@@ -1,29 +1,16 @@
-/* ==========================================================
-   PROJETS : pour en ajouter un, copie un objet dans la liste.
-   `theme` donne la couleur de la carte (le bord reste gris) :
-     solid       = couleur de l'intérieur
-     accent      = couleur foncée (titre "Technologies" + bouton)
-     accentLight = haut du dégradé du bouton
-   ========================================================== */
-const COLORS = {
-  rouge:  { solid: '#e9573f', accent: '#6e120c', accentLight: '#a8261c' },
-  bleu:   { solid: '#5fb0e8', accent: '#0f3a7a', accentLight: '#2563c9' },
-  jaune:  { solid: '#f6cf3a', accent: '#6b4300', accentLight: '#a66c00' },
-  gris:   { solid: '#c9c9c9', accent: '#333333', accentLight: '#6b6b6b' },
-  vert:   { solid: '#86cc5f', accent: '#1d5418', accentLight: '#2f8a3a' },
-  violet: { solid: '#b891d9', accent: '#48206b', accentLight: '#7a3fa6' },
-};
+/* Couleur commune à toutes les cartes projets.
+   solid = fond, accent / accentLight = titre "Technologies" et bouton. */
+const CARD_THEME = { solid: '#dfe2e6', accent: '#1f2933', accentLight: '#3e4c59' };
 
 const projects = [
   {
     title: 'Projet 1',
     type: 'Site web',
     year: 2026,
-    image: 'assets/img/codeur.webp',
+    image: 'assets/img/sncf.jpeg',
     description: 'Courte description du projet : son but, ce que tu as réalisé et ce que tu as appris.',
     techs: ['HTML', 'CSS', 'JavaScript'],
     url: 'https://example.com/projet-1',
-    theme: COLORS.rouge,
   },
   {
     title: 'Projet 2',
@@ -33,7 +20,6 @@ const projects = [
     description: 'Courte description du projet : son but, ce que tu as réalisé et ce que tu as appris.',
     techs: ['PHP', 'MySQL', 'CSS'],
     url: 'https://example.com/projet-2',
-    theme: COLORS.bleu,
   },
   {
     title: 'Projet 3',
@@ -43,7 +29,6 @@ const projects = [
     description: 'Courte description du projet : son but, ce que tu as réalisé et ce que tu as appris.',
     techs: ['HTML', 'CSS', 'JavaScript'],
     url: 'https://example.com/projet-3',
-    theme: COLORS.jaune,
   },
   {
     title: 'Projet 4',
@@ -53,7 +38,6 @@ const projects = [
     description: 'Courte description du projet : son but, ce que tu as réalisé et ce que tu as appris.',
     techs: ['HTML', 'CSS', 'JavaScript'],
     url: 'https://example.com/projet-4',
-    theme: COLORS.gris,
   },
   {
     title: 'Projet 5',
@@ -63,7 +47,6 @@ const projects = [
     description: 'Courte description du projet : son but, ce que tu as réalisé et ce que tu as appris.',
     techs: ['PHP', 'MySQL'],
     url: 'https://example.com/projet-5',
-    theme: COLORS.vert,
   },
   {
     title: 'Projet 6',
@@ -73,7 +56,6 @@ const projects = [
     description: 'Courte description du projet : son but, ce que tu as réalisé et ce que tu as appris.',
     techs: ['HTML', 'CSS', 'JavaScript'],
     url: 'https://example.com/projet-6',
-    theme: COLORS.violet,
   },
 ];
 
@@ -112,15 +94,12 @@ const renderFooter = (index, total) => `
     <span class="card-number"><b class="card-reg">D</b>${index + 1}/${total}</span>
   </footer>`;
 
-const BACK_IMAGE = 'assets/img/back-cartes-internationales.webp';
-
 const renderProject = (p, index, total) => `
-  <a class="project" style="${themeStyle(p.theme)}; --deal-delay: ${index * 120}ms"
+  <a class="project" style="${themeStyle(CARD_THEME)}; --deal-delay: ${index * 120}ms"
      href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer"
-     aria-label="Carte face cachée : ${escapeHtml(p.title)}. Appuyez pour la retourner.">
+     aria-label="Ouvrir le projet ${escapeHtml(p.title)}">
     <div class="project-inner">
 
-      <!-- RECTO : toutes les infos (visible une fois la carte retournée) -->
       <div class="card-face card-front">
         <div class="card-frame">
           <div class="card-shine"><div class="holo-glare"></div></div>
@@ -150,71 +129,25 @@ const renderProject = (p, index, total) => `
         </div>
       </div>
 
-      <!-- VERSO : dos de carte (visible au départ) -->
-      <div class="card-face card-back">
-        <img class="card-back-img" src="${BACK_IMAGE}" alt="" draggable="false">
-        <span class="card-back-hint">Touchez-moi</span>
-      </div>
-
     </div>
   </a>`;
 
 const grid = document.getElementById('projects-grid');
-const counter = document.getElementById('projects-counter');
-const revealAllBtn = document.getElementById('reveal-all');
-
 grid.innerHTML = projects.map((p, i) => renderProject(p, i, projects.length)).join('');
-const cards = [...grid.querySelectorAll('.project')];
 
-/* ---------- Retournement : face cachée → face visible, et ça reste ---------- */
-const updateCounter = () => {
-  const revealed = cards.filter((c) => c.classList.contains('is-revealed')).length;
-  counter.textContent = revealed === cards.length
-    ? `Toutes les cartes sont découvertes (${revealed}/${cards.length})`
-    : `${revealed}/${cards.length} cartes découvertes`;
-  revealAllBtn.hidden = revealed === cards.length;
-};
-
-const reveal = (card) => {
-  if (card.classList.contains('is-revealed')) return;
-  card.classList.add('is-revealed');
-  card.setAttribute('aria-label', `Ouvrir le projet ${card.querySelector('.card-name').textContent}`);
-  updateCounter();
-};
-
-cards.forEach((card) => {
-  // Souris : la carte se retourne dès qu'on la survole
-  card.addEventListener('pointerenter', (e) => {
-    if (e.pointerType === 'mouse') reveal(card);
-  });
-
-  // Doigt / clavier / clic : 1er appui = retourner, 2e appui = ouvrir le projet
-  card.addEventListener('click', (e) => {
-    if (!card.classList.contains('is-revealed')) {
-      e.preventDefault();
-      reveal(card);
-    }
-  });
-
-  // Petit effet holo qui suit la souris une fois retournée
+/* Reflet holo qui suit la souris */
+grid.querySelectorAll('.project').forEach((card) => {
   const glare = card.querySelector('.holo-glare');
   card.addEventListener('pointermove', (e) => {
-    if (!card.classList.contains('is-revealed')) return;
     const rect = card.getBoundingClientRect();
     glare.style.transform = `translate(${(e.clientX - rect.left) * -0.5}px, ${(e.clientY - rect.top) * -0.5}px)`;
   });
 });
 
-revealAllBtn.addEventListener('click', () => {
-  cards.forEach((card, i) => setTimeout(() => reveal(card), i * 150));
-});
-
-/* Les cartes sont "distribuées" quand la grille arrive à l'écran */
+/* Les cartes apparaissent quand la grille arrive à l'écran */
 new IntersectionObserver((entries, obs) => {
   if (entries[0].isIntersecting) {
     grid.classList.add('is-dealt');
     obs.disconnect();
   }
 }, { threshold: 0.15 }).observe(grid);
-
-updateCounter();

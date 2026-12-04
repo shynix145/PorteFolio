@@ -1,18 +1,9 @@
 /* ==========================================================
-   FOND ÉTOILÉ, NAVIGATION, SECTIONS & PIED DE PAGE
+   NAVIGATION, SECTIONS & PIED DE PAGE
    (à charger APRÈS hero.css)
    ========================================================== */
 html { scroll-behavior: auto; }
 
-#bg-canvas {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-}
-
-/* Tout le contenu passe au-dessus des étoiles */
-section, .site-footer { position: relative; z-index: 1; }
 
 /* ---------- Navigation ---------- */
 .site-nav {
@@ -110,6 +101,7 @@ section, .site-footer { position: relative; z-index: 1; }
 }
 
 /* ---------- À propos ---------- */
+.about .section-title { margin-bottom: 2.5rem; }
 .about { padding: 5rem 1.5rem 4rem; }
 .about-layout {
   display: grid;
@@ -167,36 +159,10 @@ section, .site-footer { position: relative; z-index: 1; }
 
 /* ---------- Projets ---------- */
 .projects { padding: 4rem 1.5rem 6rem; text-align: left; }
-.projects .section-subtitle { margin-bottom: 1.25rem; }
-.projects-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem;
-  min-height: 2.4rem;
-  margin-bottom: 2.5rem;
-}
-.projects-counter {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--ink);
-}
 .projects-grid { justify-content: start; }
 @media (max-width: 760px) {
   .projects-grid { justify-content: center; }
 }
-.btn-ghost {
-  padding: 0.4rem 0.9rem;
-  font: inherit;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--ink);
-  cursor: pointer;
-  background: var(--paper);
-  border: 1.5px solid var(--ink);
-  border-radius: 8px;
-}
-.btn-ghost:hover { background: var(--ink); color: var(--paper); }
 .btn-ghost:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 .btn-ghost[hidden] { display: none; }
 

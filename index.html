@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Léonin Charron, développeur web en recherche de stage</title>
+  <title>Léonin Charron | Portfolio</title>
   <meta name="description" content="Portfolio de Léonin, 20 ans, étudiant en Bachelor à La Manu, à la recherche d'un stage de 12 semaines en développement web.">
   <script>
     /* Mode jour / nuit : appliqué tout de suite pour éviter un flash.
@@ -15,30 +15,26 @@
       document.documentElement.dataset.theme = night ? 'night' : 'day';
     })();
   </script>
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..900&family=Space+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/reset.css">
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/hero.css">
   <link rel="stylesheet" href="assets/sections.css">
-  <script src="assets/js/background.js" defer></script>
   <script src="assets/js/script.js" defer></script>
   <script src="assets/js/project.js" defer></script>
   <script src="assets/js/contact.js" defer></script>
 </head>
 <body class="min-h-screen overflow-x-hidden">
 
-  <!-- Fond interactif : étoiles reliées qui réagissent à la souris / au doigt -->
-  <canvas id="bg-canvas" aria-hidden="true"></canvas>
-
   <!-- ========== NAVIGATION ========== -->
   <nav class="site-nav" aria-label="Navigation principale">
-    <a href="#accueil" class="nav-logo">Léonin<span>.</span></a>
+    <a href="#accueil" class="nav-logo">Léonin Charron</a>
     <ul class="nav-links">
       <li><a href="#a-propos">À propos</a></li>
       <li><a href="#projets">Projets</a></li>
-      <li><a href="#contact" class="nav-cta">Contact</a></li>
+      <li><a href="#contact">Contact</a></li>
       <li>
         <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Passer en mode nuit">
           <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a.6.6 0 0 0-.8-.7 9.5 9.5 0 1 0 12.5 12.5.6.6 0 0 0-.7-.8z"/></svg>
@@ -55,35 +51,22 @@
 
       <!-- ===== Texte à gauche ===== -->
       <header class="hero-text">
-        <p class="availability">
-          <span class="availability-dot"></span>
-          Disponible pour un stage dès le 26 avril
-        </p>
-
         <h1 class="hero-title">
-          Léonin,<br>développeur web
+          Léonin Charron
         </h1>
 
         <p class="hero-lead">
-          20 ans, étudiant en Bachelor à La Manu. Je cherche un stage de <strong>12 semaines</strong> pour concevoir des applications web sécurisées, du front jusqu'à la base de données.
+          J'ai 20 ans et je suis en Bachelor développement web à La Manu. Je cherche un stage de <strong>12 semaines</strong> à partir du <strong>26 avril</strong>.
         </p>
 
-        <ul class="tech-pills" aria-label="Technologies">
-          <li class="is-main">PHP</li>
-          <li>MySQL</li>
-          <li>JavaScript</li>
-          <li>HTML / CSS</li>
-          <li>Git</li>
-        </ul>
-
         <div class="hero-actions">
-          <a class="btn btn-primary" href="assets/cv-leonin.pdf" download>Télécharger mon CV</a>
-          <a class="btn btn-secondary" href="#projets">Mes projets</a>
+          <a class="btn btn-primary" href="assets/img/cv-leonin.pdf" download>Télécharger mon CV</a>
+          <a class="btn btn-secondary" href="#projets">Voir mes projets</a>
         </div>
 
         <ul class="hero-links">
-          <li><a href="https://github.com/ton-pseudo" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/ton-profil" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://github.com/shynix145" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/leonin-charron-308a873a5/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
         </ul>
       </header>
 
@@ -93,7 +76,6 @@
           <div class="card-inner">
 
             <!-- FACE AVANT -->
-            <!-- "is-fullart" = illustration sur toute la carte. Enlève ce mot pour revenir à la carte classique. -->
             <div class="card-face card-front is-fullart">
               <div class="card-frame">
 
@@ -120,7 +102,7 @@
                     <h3 class="move-name move-name-ability">Codage</h3>
                   </div>
                   <p class="move-text">
-                    Je maîtrise le <strong>HTML</strong>, le <strong>CSS</strong>, le <strong>JavaScript</strong> et le <strong>PHP</strong>. De la structure de la page jusqu'au serveur, je conçois des sites complets, dynamiques et adaptés à tous les écrans.
+                    <strong>HTML</strong>, <strong>CSS</strong>, <strong>JavaScript</strong> et <strong>PHP</strong> avec <strong>MySQL</strong>. Je fais l'intégration des pages comme la partie serveur.
                   </p>
                 </section>
 
@@ -135,7 +117,7 @@
                     <h3 class="move-name">Axe d'amélioration</h3>
                   </div>
                   <p class="move-text">
-                    Je souhaite progresser sur plusieurs points : le <strong>Python</strong>, la <strong>sécurité web</strong>, et la compréhension des <strong>attaques</strong> pour réussir à les contrer.
+                    J'apprends le <strong>Python</strong> et la <strong>sécurité web</strong> : je veux comprendre comment marchent les attaques pour savoir m'en protéger.
                   </p>
                 </section>
 
@@ -149,7 +131,7 @@
                     <h3 class="move-name">Soft skills</h3>
                   </div>
                   <p class="move-text">
-                    <strong>Curieux</strong>, <strong>autonome</strong> et <strong>rigoureux</strong>. J'aime travailler en <strong>équipe</strong>, gérer un projet de A à Z et apprendre vite en conditions réelles.
+                    Je pose des questions quand je bloque et je préfère comprendre un bug plutôt que le contourner. J'aime bosser à plusieurs sur un projet.
                   </p>
                 </section>
 
@@ -181,7 +163,7 @@
 
           </div>
         </div>
-        <p class="card-hint">Bougez la souris (ou le doigt) sur la carte, cliquez pour la retourner.</p>
+        <p class="card-hint">Cliquez sur la carte pour la retourner.</p>
       </div>
 
     </div>
@@ -192,12 +174,11 @@
   <section id="a-propos" class="about">
     <div class="wrap">
       <h2 class="section-title">À propos</h2>
-      <p class="section-subtitle">Ce que je fais, ce que je cherche, et où je veux aller.</p>
 
       <div class="about-layout">
         <div class="about-text">
-          <p>Je suis étudiant en Bachelor développement web à La Manu. J'y apprends à construire des applications complètes, de l'interface jusqu'à la base de données.</p>
-          <p>Je veux progresser en Python et en sécurité web : comprendre les attaques pour mieux protéger les applications que je développe.</p>
+          <p>Je suis en Bachelor développement web à La Manu. En cours, on fait surtout du PHP et du MySQL, et c'est la partie serveur qui me plaît le plus.</p>
+          <p>À côté, je m'intéresse à la sécurité web et je commence le Python. Pour le stage, j'aimerais travailler sur un vrai projet en équipe et voir comment ça se passe en entreprise.</p>
         </div>
 
         <div class="fiche">
@@ -228,12 +209,8 @@
     <div class="wrap">
       <h2 class="section-title">Mes projets</h2>
       <p class="section-subtitle">
-        Les cartes sont face cachée : touchez-les pour les découvrir, puis cliquez pour ouvrir le projet.
+        Cliquez sur une carte pour ouvrir le projet.
       </p>
-      <div class="projects-toolbar">
-        <span id="projects-counter" class="projects-counter" aria-live="polite"></span>
-        <button id="reveal-all" class="btn-ghost" type="button">Tout retourner</button>
-      </div>
       <div id="projects-grid" class="projects-grid"></div>
     </div>
   </section>
@@ -243,8 +220,8 @@
     <div class="wrap contact-layout">
       <div>
         <h2 class="section-title">Me contacter</h2>
-        <p class="section-subtitle">Un stage à proposer, une question ? Écrivez-moi, je réponds vite.</p>
-        <p class="contact-alt">Vous préférez l'email ? <a href="mailto:leonin.charron28@gmail.com">leonin.charron28@gmail.com</a></p>
+        <p class="section-subtitle">Pour une offre de stage ou une question, le formulaire m'envoie directement un mail.</p>
+        <p class="contact-alt">Ou par mail : <a href="mailto:leonin.charron28@gmail.com">leonin.charron28@gmail.com</a></p>
       </div>
 
       <form id="contact-form" class="contact-form">

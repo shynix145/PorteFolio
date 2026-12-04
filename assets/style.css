@@ -187,6 +187,7 @@
 .move-text {
   font-size: 0.56rem;
   line-height: 1.22;
+  letter-spacing: -0.04em; /* Space Grotesk est plus large : garde le texte dans la carte */
   text-align: justify;
   color: #222;
 }
@@ -458,38 +459,14 @@
   to { opacity: 1; transform: none; }
 }
 
-/* Au départ : FACE CACHÉE (on voit le dos de la carte) */
 .project-inner {
   position: relative;
   width: 100%;
   height: 100%;
-  transform-style: preserve-3d;
-  transform: rotateY(180deg);
-  transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1), translate 0.3s ease;
+  transition: translate 0.3s ease;
 }
-
-/* Carte face cachée : elle "appelle" le survol */
-.project:not(.is-revealed):hover .project-inner,
-.project:not(.is-revealed):focus-visible .project-inner {
-  translate: 0 -8px;
-}
-.project:not(.is-revealed) .card-back {
-  transition: box-shadow 0.3s;
-}
-.project:not(.is-revealed):hover .card-back {
-  box-shadow: 0 0 0 3px #ffcb05, 0 22px 44px -18px rgba(16, 26, 60, 0.55);
-}
-
-/* Une fois touchée : la carte se retourne et RESTE face visible */
-.project.is-revealed .project-inner {
-  transform: rotateY(0deg);
-}
-.project.is-revealed:hover .project-inner {
-  translate: 0 -6px;
-}
-.project.is-revealed:hover .holo-glare {
-  opacity: 0.8;
-}
+.project:hover .project-inner { translate: 0 -6px; }
+.project:hover .holo-glare { opacity: 0.8; }
 
 .project:focus-visible .card-face {
   box-shadow: 0 0 0 3px #2447c6, 0 18px 40px -18px rgba(16, 26, 60, 0.45);
@@ -497,30 +474,6 @@
 
 .project .card-footer {
   margin-top: 6px;
-}
-
-/* Étiquette "Touchez-moi" sur le dos */
-.card-back-hint {
-  position: absolute;
-  left: 50%;
-  bottom: 18px;
-  transform: translateX(-50%);
-  padding: 4px 12px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: #fff;
-  white-space: nowrap;
-  background: rgba(16, 26, 60, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 999px;
-  backdrop-filter: blur(4px);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .card-back-hint { animation: hint-bob 2.2s ease-in-out infinite; }
-}
-@keyframes hint-bob {
-  50% { transform: translate(-50%, -4px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
