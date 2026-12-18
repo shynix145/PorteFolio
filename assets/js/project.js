@@ -132,8 +132,13 @@ const renderProject = (p, index, total) => `
     </div>
   </a>`;
 
+/* Une carte encore vide (lien d'exemple ou sans lien) n'est pas affichée.
+   Pour la montrer, il suffit de mettre un vrai lien dans `url`. */
+const isFilled = (p) => Boolean(p.url) && !p.url.includes('example.com');
+const visibleProjects = projects.filter(isFilled);
+
 const grid = document.getElementById('projects-grid');
-grid.innerHTML = projects.map((p, i) => renderProject(p, i, projects.length)).join('');
+grid.innerHTML = visibleProjects.map((p, i) => renderProject(p, i, visibleProjects.length)).join('');
 
 /* Reflet holo qui suit la souris */
 grid.querySelectorAll('.project').forEach((card) => {
