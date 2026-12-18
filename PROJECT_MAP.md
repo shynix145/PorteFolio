@@ -15,7 +15,7 @@ Dépôt : https://github.com/shynix145/PorteFolio
 | `assets/js/script.js` | Carte 3D de l'accueil (inclinaison, retournement), défilement doux vers les ancres, nav active, bouton jour/nuit (`localStorage.theme`), apparition `.reveal` au défilement, année du footer. |
 | `assets/js/project.js` | Liste `projects` + couleur unique `CARD_THEME` (gris clair, bouton anthracite) → génère les cartes projets (texte échappé avec `escapeHtml`), affichées face visible. Clic = ouvre le projet. Reflet holo au survol. |
 | `assets/js/contact.js` | Formulaire → API Web3Forms (`WEB3FORMS_KEY`, publique par design). Anti-spam `botcheck`. |
-| `assets/img/` | `codeur.jpeg` (carte accueil), `codeur.webp` (projets), `back-cartes-internationales.webp` (dos de carte). |
+| `assets/img/` | `codeur.jpeg` (carte accueil), `codeur.webp` (projets), `projetstudio-uply.webp` (carte ProjetStudio : capture du badge Uply), `projetstudio-uply.svg` (ancien aperçu logo, plus utilisé), `capsule-temporelle.webp` (carte Capsule temporelle : capture du mur), `location-velo.webp` (carte Location de vélos : capture du catalogue), `back-cartes-internationales.webp` (dos de carte). |
 | `_backup/` | Sauvegardes avant modifications (ignoré par Git). |
 
 ## Ressources externes
@@ -23,10 +23,14 @@ Dépôt : https://github.com/shynix145/PorteFolio
 - API Web3Forms (envoi du formulaire).
 
 ## À faire
-- Remplir les 6 projets (`project.js`) : vrais titres, descriptions, captures et liens (aujourd'hui « Projet 1… », `example.com`).
+- Remplir les projets 4 à 6 (`project.js`) : vrais titres, descriptions, captures et liens (aujourd'hui « Projet 4… », `example.com`). Faits : 1 = ProjetStudio, 2 = Capsule temporelle, 3 = Location de vélos.
 - Vérifier `assets/img/cv-leonin.pdf` (le lien du bouton CV pointe dessus).
 
 ## Dernières modifications
+- **2026-12-18** — `project.js` : carte 3 remplacée par **Location de vélos** (PHP POO / MVC, `htdocs/POO/projet-location-velo`), lien http://velolocation.infinityfree.me/, image `assets/img/location-velo.webp` (capture du catalogue, 800×500). Sauvegarde : `_backup/2026-12-18_ajout-location-velo/`.
+- **2026-12-16** — `project.js` : carte 2 remplacée par **Capsule temporelle** (projet solo PHP POO / MVC, `htdocs/POO/CapsuleD2`), lien https://capsule.infinityfreeapp.com/?i=1, image `assets/img/capsule-temporelle.webp` (capture du mur, 800×500). Sauvegarde : `_backup/2026-12-16_ajout-capsule/`.
+- **2026-12-16** — `project.js` : image de la carte ProjetStudio remplacée par une capture du site (`assets/img/projetstudio-uply.webp`, 800×500, recadrée sur le badge). Sauvegarde : `_backup/2026-12-16_capture-projetstudio/`.
+- **2026-12-16** — `project.js` : carte 1 remplacée par **ProjetStudio** (Uply, « Adopte un étudiant », projet d'équipe PHP MVC), lien vers https://uply.infinityfreeapp.com/. Nouvelle image `assets/img/projetstudio-uply.svg` (logo blanc repris de ProjetStudio). Sauvegarde : `_backup/2026-12-16_ajout-projetstudio/`.
 - **2026-12-04** — `project.js` : toutes les cartes projets en une seule couleur sobre (`CARD_THEME`), palette `COLORS` et champ `theme` supprimés. Sauvegarde : `_backup/2026-12-04_projets-une-couleur/`.
 - **2026-12-04** — Cartes projets : plus de retournement (plus de dos de carte, plus de bouton « Tout retourner »), elles s'affichent face visible. Fond étoilé retiré (`<canvas>`, `background.js` déplacé dans la sauvegarde, CSS `#bg-canvas`). Fichiers : `index.html`, `project.js`, `script.js`, `style.css`, `sections.css`. Sauvegarde : `_backup/2026-12-04_sans-retournement-ni-fond/`.
 - **2026-12-04** — `index.html`, `project.js`, `hero.css`, `sections.css` : textes réécrits plus simplement (moins « générés »). Retirés : badge « Disponible », pastilles de techno, sous-titre À propos, compteur de cartes, point coloré du logo, style bouton du lien Contact. Corrigés : bouton « Voir mes projets » (→ `#projets`) et lien LinkedIn. Sauvegarde : `_backup/2026-12-04_moins-ia/`.
