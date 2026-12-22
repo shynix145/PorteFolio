@@ -378,8 +378,10 @@
   position: relative;
   z-index: 1;
 }
+/* Le texte reste en bas de la carte (sur la partie assombrie de l'illustration) */
+.is-fullart .card-art + .move,
+.is-fullart .card-info { margin-top: auto; }
 .is-fullart .card-info {
-  margin-top: auto;
   color: rgba(255, 255, 255, 0.85);
   background: rgba(255, 255, 255, 0.14);
 }
