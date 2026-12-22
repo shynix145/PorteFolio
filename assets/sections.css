@@ -78,8 +78,19 @@ html { scroll-behavior: auto; }
 
 .site-nav a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
 
+/* Petits écrans : on garde les 3 liens, en plus petit */
+/* (le nom de famille du logo est masqué pour laisser la place aux liens) */
+.nav-logo .nav-logo-last { color: inherit; }
+.nav-logo, .nav-links a { white-space: nowrap; }
 @media (max-width: 480px) {
-  .nav-links li:first-child { display: none; }
+  .nav-logo { font-size: 1.1rem; }
+  .nav-logo .nav-logo-last { display: none; }
+  .nav-links { gap: 0.8rem; }
+  .nav-links a { font-size: 0.85rem; }
+}
+@media (max-width: 340px) {
+  .nav-links { gap: 0.55rem; }
+  .nav-links a { font-size: 0.78rem; }
 }
 
 /* ---------- Titres de section ---------- */

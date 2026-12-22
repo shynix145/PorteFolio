@@ -136,7 +136,7 @@
 .card-info {
   margin: 0 -2px;
   padding: 1px 6px;
-  font-size: 0.4rem;
+  font-size: 0.58rem;
   font-style: italic;
   text-align: center;
   color: #444;
@@ -158,7 +158,7 @@
 
 .move-tag {
   padding: 0 10px 0 6px;
-  font-size: 0.5rem;
+  font-size: 0.6rem;
   font-style: italic;
   font-weight: 800;
   color: #fff;
@@ -185,12 +185,13 @@
 }
 
 .move-text {
-  font-size: 0.56rem;
-  line-height: 1.22;
-  letter-spacing: -0.04em; /* Space Grotesk est plus large : garde le texte dans la carte */
-  text-align: justify;
+  font-size: 0.72rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
   color: #222;
 }
+.move-role { margin-top: 3px; }
+.move-role strong { font-weight: 700; }
 
 /* ---------- Faiblesse / Résistance / Retraite ---------- */
 .card-stats {
@@ -441,7 +442,6 @@
   text-align: left;
   color: inherit;
   outline: none;
-  cursor: pointer;
   --card-bg-light: #c4c4c4;
   --card-bg-dark: #c4c4c4;
   -webkit-tap-highlight-color: transparent;
@@ -468,7 +468,16 @@
 .project:hover .project-inner { translate: 0 -6px; }
 .project:hover .holo-glare { opacity: 0.8; }
 
-.project:focus-visible .card-face {
+.project-cta.project-cta-code {
+  color: var(--card-accent, #1f2933);
+  background: transparent;
+  border: 2px solid var(--card-accent, #1f2933);
+  box-shadow: none;
+}
+.project-cta:hover { filter: brightness(1.15); }
+.project-cta:focus-visible { outline: 3px solid #2447c6; outline-offset: 2px; }
+
+.project:focus-within .card-face {
   box-shadow: 0 0 0 3px #2447c6, 0 18px 40px -18px rgba(16, 26, 60, 0.45);
 }
 
@@ -499,7 +508,7 @@
 
 .project-tag {
   padding: 1px 8px;
-  font-size: 0.6rem;
+  font-size: 0.7rem;
   font-weight: 700;
   color: #222;
   background: linear-gradient(180deg, #f1f1f1, #b5b5b5);
@@ -507,9 +516,16 @@
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
 }
 
-/* Bouton "Voir le projet" */
-.project-cta {
+/* Boutons "Voir le projet" / "Voir le code" */
+.project-actions {
+  display: flex;
+  gap: 6px;
   margin-top: auto;
+}
+.project-cta {
+  flex: 1;
+  display: block;
+  text-decoration: none;
   padding: 6px 10px;
   font-size: 0.8rem;
   font-weight: 800;

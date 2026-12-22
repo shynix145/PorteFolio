@@ -4,13 +4,15 @@ const CARD_THEME = { solid: '#dfe2e6', accent: '#1f2933', accentLight: '#3e4c59'
 
 const projects = [
   {
-    title: 'ProjetStudio',
+    title: 'Uply',
     type: 'Application PHP (projet d\'équipe)',
     year: 2026,
     image: 'assets/img/projetstudio-uply.webp',
-    description: 'Uply, « Adopte un étudiant » : les étudiants en recherche de stage ou d\'alternance présentés en badges à retourner et à swiper. Inscription guidée, favoris, espace admin, thème sombre.',
+    description: '« Adopte un étudiant » : les étudiants en recherche de stage ou d\'alternance présentés en badges à retourner et à swiper.',
+    role: 'structure MVC et routeur, base de données, sécurité (XSS, validation des profils), espace admin.',
     techs: ['PHP 8', 'MySQL', 'SCSS', 'JavaScript'],
     url: 'https://uply.infinityfreeapp.com/',
+    codeUrl: 'https://github.com/shynix145/ProjetStudio',
   },
   {
     title: 'Capsule temporelle',
@@ -20,6 +22,7 @@ const projects = [
     description: 'On écrit un message à quelqu\'un et on le scelle : il ne peut l\'ouvrir qu\'à la date choisie. Mur des capsules avec filtres par état et destinataire, thèmes, formulaire validé côté serveur.',
     techs: ['PHP', 'MySQL', 'SCSS'],
     url: 'https://capsule.infinityfreeapp.com/?i=1',
+    codeUrl: 'https://github.com/shynix145/CapsulePhp',
   },
   {
     title: 'Location de vélos',
@@ -95,9 +98,8 @@ const renderFooter = (index, total) => `
   </footer>`;
 
 const renderProject = (p, index, total) => `
-  <a class="project" style="${themeStyle(CARD_THEME)}; --deal-delay: ${index * 120}ms"
-     href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer"
-     aria-label="Ouvrir le projet ${escapeHtml(p.title)}">
+  <article class="project" style="${themeStyle(CARD_THEME)}; --deal-delay: ${index * 120}ms"
+     aria-label="Projet ${escapeHtml(p.title)}">
     <div class="project-inner">
 
       <div class="card-face card-front">
@@ -112,6 +114,7 @@ const renderProject = (p, index, total) => `
           <section class="move">
             <div class="move-head"><h4 class="move-name">Description</h4></div>
             <p class="move-text">${escapeHtml(p.description)}</p>
+            ${p.role ? `<p class="move-text move-role"><strong>Mon rôle :</strong> ${escapeHtml(p.role)}</p>` : ''}
           </section>
 
           <section class="move">
@@ -124,13 +127,16 @@ const renderProject = (p, index, total) => `
             </ul>
           </section>
 
-          <div class="project-cta">Voir le projet</div>
+          <div class="project-actions">
+            <a class="project-cta" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">Voir le projet</a>
+            ${p.codeUrl ? `<a class="project-cta project-cta-code" href="${escapeHtml(p.codeUrl)}" target="_blank" rel="noopener noreferrer">Voir le code</a>` : ''}
+          </div>
           ${renderFooter(index, total)}
         </div>
       </div>
 
     </div>
-  </a>`;
+  </article>`;
 
 /* Une carte encore vide (lien d'exemple ou sans lien) n'est pas affichée.
    Pour la montrer, il suffit de mettre un vrai lien dans `url`. */
